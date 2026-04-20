@@ -1,0 +1,39 @@
+[
+  {
+    "testName": "Devices/GET happy_path_default",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "queryParams": {}
+  },
+  {
+    "testName": "Devices/GET happy_path_status_1",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "queryParams": {
+      "status": 1
+    }
+  },
+  {
+    "testName": "Devices/GET happy_path_maxQty_1",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "queryParams": {
+      "maxQty": 1
+    }
+  },
+  {
+    "testName": "Devices/GET unauthorized",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01",
+    "queryParams": {}
+  },
+  {
+    "testName": "Devices/GET without_filter_devices",
+    "expectedStatus": 200,
+    "expectedCode": "08",
+    "queryParams": {
+      "categoryID": 999999
+    }
+  }
+]

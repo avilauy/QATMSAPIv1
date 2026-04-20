@@ -1,0 +1,32 @@
+[
+  {
+    "testName": "Files/GET happy_path",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 200,
+    "expectedCode": "00"
+  },
+  {
+    "testName": "Files/GET unauthorized",
+    "serialNo": "NEB900007409",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01"
+  },
+  {
+    "testName": "Files/GET serial_does_not_exist",
+    "serialNo": "SERIAL_NOExiste",
+    "expectedStatus": 404,
+    "expectedCode": "03"
+  },
+  {
+    "testName": "Files/GET empty_serial",
+    "serialNo": "",
+    "expectedStatus": 404
+  },
+  {
+    "testName": "Files/GET no_files",
+    "serialNo": "Q29652503",
+    "expectedStatus": 200,
+    "expectedCode": "09"
+  }
+]

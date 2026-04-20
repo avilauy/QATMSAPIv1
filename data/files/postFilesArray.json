@@ -1,0 +1,99 @@
+[
+  {
+    "testName": "FilesArray/POST happy_path",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "body": {
+      "files": [
+        {
+          "fileName": "params.dld",
+          "encodedFileSize": 48808,
+          "fileData": ""
+        }
+      ]
+    }
+  },
+  {
+    "testName": "FilesArray/POST unauthorized",
+    "serialNo": "Q29600058828",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01",
+    "body": {
+      "files": [
+        {
+          "fileName": "params.dld",
+          "encodedFileSize": 48808,
+          "fileData": ""
+        }
+      ]
+    }
+  },
+  {
+    "testName": "FilesArray/POST serial_does_not_exist",
+    "serialNo": "SERIAL_NOExiste",
+    "expectedStatus": 404,
+    "expectedCode": "03",
+    "body": {
+      "files": [
+        {
+          "fileName": "params.dld",
+          "encodedFileSize": 48808,
+          "fileData": ""
+        }
+      ]
+    }
+  },
+  {
+    "testName": "FilesArray/POST body_empty",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 400,
+    "expectedCode": "-1",
+    "body": {}
+  },
+  {
+    "testName": "FilesArray/POST empty_files",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 400,
+    "expectedCode": "20",
+    "body": {
+      "files": []
+    }
+  },
+  {
+    "testName": "FilesArray/POST fileData_null",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 400,
+    "expectedCode": "-1",
+    "body": {
+      "files": [
+        {
+          "fileName": "params.dld",
+          "encodedFileSize": 48808,
+          "fileData": null
+        }
+      ]
+    }
+  },
+  {
+    "testName": "FilesArray/POST multiple_files",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "body": {
+      "files": [
+        {
+          "fileName": "params_1.dld",
+          "encodedFileSize": 48808,
+          "fileData": ""
+        },
+        {
+          "fileName": "params_2.dld",
+          "encodedFileSize": 48808,
+          "fileData": ""
+        }
+      ]
+    }
+  }
+]

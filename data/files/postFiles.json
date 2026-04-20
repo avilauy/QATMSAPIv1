@@ -1,0 +1,44 @@
+[
+  {
+    "testName": "Files/POST happy_path_upload_file",
+    "serialNo": "Q29600058828",
+    "filePath": "data/files/params.dld",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "expectedResponseStatus": "OK"
+  },
+  {
+    "testName": "Files/POST missing_file_payload",
+    "serialNo": "Q29600058828",
+    "rawBody": {},
+    "expectedStatus": 400,
+    "expectedCode": "-1",
+    "expectedResponseStatus": "BADREQUEST",
+    "expectedMessage": "Bad request"
+  },
+    {
+    "testName": "Files/POST invalid_file_format",
+    "serialNo": "Q29600058828",
+    "filePath": "data/files/invalid.txt",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "expectedResponseStatus": "OK"
+  },
+  {
+    "testName": "Files/POST invalid_serial",
+    "serialNo": "SERIAL_INVALIDO",
+    "filePath": "data/files/params.dld",
+    "expectedStatus": 404,
+    "expectedCode": "03",
+    "expectedResponseStatus": "NODATA"
+  },
+  {
+    "testName": "Files/POST unauthorized",
+    "serialNo": "Q29600058828",
+    "apiKeyOverride": "INVALID_KEY",
+    "filePath": "data/files/params.dld",
+    "expectedStatus": 401,
+    "expectedCode": "01",
+    "expectedResponseStatus": "UNAUTHORIZED"
+  }
+]

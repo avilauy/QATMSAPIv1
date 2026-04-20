@@ -1,0 +1,62 @@
+[
+  {
+    "testName": "Actions/POST happy_path_create_action ",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "expectedResponseStatus": "DONE",
+    "allowExistingAction": true,
+    "validateActionCreated": false,
+    "body": {
+      "actionType": "DOWNLOAD",
+      "devFiles": ["params.dld"]
+    }
+  },
+  {
+    "testName": "Actions/POST missing_actionType",
+    "serialNo": "NEB900007440",
+    "expectedStatus": 400,
+    "expectBody": false,
+    "validateActionCreated": false,
+    "body": {
+      "parameters": {
+        "delay": 10
+      }
+    }
+  },
+  {
+    "testName": "Actions/POST invalid_actionType",
+    "serialNo": "NEB900007440",
+    "expectedStatus": 400,
+    "expectedCode": "19",
+    "expectedResponseStatus": "BADREQUEST",
+    "validateActionCreated": false,
+    "expectedErrorMessage": "Invalid Action Type",
+    "body": {
+      "actionType": "DESCARGAR"
+    }
+  },
+  {
+    "testName": "Actions/POST invalid_serial",
+    "serialNo": "SERIAL_INVALIDO",
+    "expectedStatus": 404,
+    "expectedCode": "03",
+    "expectedResponseStatus": "NODATA",
+    "validateActionCreated": false,
+    "body": {
+      "actionType": "RESTART"
+    }
+  },
+  {
+    "testName": "Actions/POST unauthorized",
+    "serialNo": "Q29600058828",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01",
+    "expectedResponseStatus": "UNAUTHORIZED",
+    "validateActionCreated": false,
+    "body": {
+      "actionType": "RESTART"
+    }
+  }
+]

@@ -1,0 +1,180 @@
+[
+  {
+    "testName": "Devices/POST happy_path",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "body": {
+      "serialNumber": "__DYNAMIC_SERIAL__",
+      "name": "__DYNAMIC_NAME__",
+      "categoryID": 26,
+      "typeID": 27,
+      "approvalLevel": 0,
+      "contactName": "",
+      "contactPhone": "",
+      "contactEmail": "",
+      "model": "string",
+      "osName": "NewlandLinux",
+      "osVersion": "2.0.0.0_20230602",
+      "cardReadingCapabilities": [
+        "CTLS EMV",
+        "CR EMV"
+      ],
+      "currentLatitude": 0,
+      "currentLongitude": 0,
+      "angleUOM": null,
+      "datum": null,
+      "defaultReconnectTime": "010000"
+    }
+  },
+  {
+    "testName": "Devices/POST unauthorized",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01",
+    "body": {
+      "serialNumber": "__DYNAMIC_SERIAL__",
+      "name": "__DYNAMIC_NAME__",
+      "categoryID": 26,
+      "typeID": 27,
+      "approvalLevel": 0,
+      "contactName": "",
+      "contactPhone": "",
+      "contactEmail": "",
+      "model": "string",
+      "osName": "NewlandLinux",
+      "osVersion": "2.0.0.0_20230602",
+      "cardReadingCapabilities": [
+        "CTLS EMV",
+        "CR EMV"
+      ],
+      "currentLatitude": 0,
+      "currentLongitude": 0,
+      "angleUOM": null,
+      "datum": null,
+      "defaultReconnectTime": "010000"
+    }
+  },
+  {
+    "testName": "Devices/POST approval_level_invalido",
+    "expectedStatus": 400,
+    "expectedCode": "17",
+    "body": {
+      "serialNumber": "__DYNAMIC_SERIAL__",
+      "name": "__DYNAMIC_NAME__",
+      "categoryID": 26,
+      "typeID": 27,
+      "approvalLevel": 9,
+      "contactName": "",
+      "contactPhone": "",
+      "contactEmail": "",
+      "model": "string",
+      "osName": "NewlandLinux",
+      "osVersion": "2.0.0.0_20230602",
+      "cardReadingCapabilities": [
+        "CTLS EMV",
+        "CR EMV"
+      ],
+      "currentLatitude": 0,
+      "currentLongitude": 0,
+      "angleUOM": null,
+      "datum": null,
+      "defaultReconnectTime": "010000"
+    }
+  },
+  {
+    "testName": "Devices/POST type_invalido",
+    "expectedStatus": 400,
+    "expectedCode": "16",
+    "body": {
+      "serialNumber": "__DYNAMIC_SERIAL__",
+      "name": "__DYNAMIC_NAME__",
+      "categoryID": 26,
+      "typeID": 9999,
+      "approvalLevel": 0,
+      "contactName": "",
+      "contactPhone": "",
+      "contactEmail": "",
+      "model": "string",
+      "osName": "NewlandLinux",
+      "osVersion": "2.0.0.0_20230602",
+      "cardReadingCapabilities": [
+        "CTLS EMV",
+        "CR EMV"
+      ],
+      "currentLatitude": 0,
+      "currentLongitude": 0,
+      "angleUOM": null,
+      "datum": null,
+      "defaultReconnectTime": "010000"
+    }
+  },
+  {
+    "testName": "Devices/POST category_invalida",
+    "expectedStatus": 400,
+    "expectedCode": "15",
+    "body": {
+      "serialNumber": "__DYNAMIC_SERIAL__",
+      "name": "__DYNAMIC_NAME__",
+      "categoryID": 9999,
+      "typeID": 27,
+      "approvalLevel": 0,
+      "contactName": "",
+      "contactPhone": "",
+      "contactEmail": "",
+      "model": "string",
+      "osName": "NewlandLinux",
+      "osVersion": "2.0.0.0_20230602",
+      "cardReadingCapabilities": [
+        "CTLS EMV",
+        "CR EMV"
+      ],
+      "currentLatitude": 0,
+      "currentLongitude": 0,
+      "angleUOM": null,
+      "datum": null,
+      "defaultReconnectTime": "010000"
+    }
+  },
+  {
+    "testName": "Devices/POST body_minimum",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "body": {
+      "serialNumber": "__DYNAMIC_SERIAL__",
+      "name": "__DYNAMIC_NAME__"
+    }
+  },
+  {
+    "testName": "Devices/POST device_already_exists",
+    "expectedStatus": 400,
+    "expectedCode": "18",
+    "body": {
+      "serialNumber": "NEB900007440",
+      "name": "00007440",
+      "categoryID": 26,
+      "typeID": 27,
+      "approvalLevel": 0,
+      "contactName": "",
+      "contactPhone": "",
+      "contactEmail": "",
+      "model": "string",
+      "osName": "NewlandLinux",
+      "osVersion": "2.0.0.0_20230602",
+      "cardReadingCapabilities": [
+        "CTLS EMV",
+        "CR EMV"
+      ],
+      "currentLatitude": 0,
+      "currentLongitude": 0,
+      "angleUOM": null,
+      "datum": null,
+      "defaultReconnectTime": "010000"
+    }
+  },
+  {
+    "testName": "Devices/POST empty_body",
+    "expectedStatus": 400,
+    "expectedCode": "-1",
+    "body": {}
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "testName": "AllActionWhitFilters/GET happy_path_quantity",
+    "serialNo": "NEB900007440",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "query": {
+      "quantity": 3
+    }
+  },
+  {
+    "testName": "AllActionWhitFilters/GET filter_by_actionType",
+    "serialNo": "NEB900007440",
+    "expectedStatus": 200,
+    "expectedCode": "00",
+    "query": {
+      "quantity": 3,
+      "actionType": 2
+    }
+  },
+  {
+    "testName": "AllActionWhitFilters/GET invalid_serial",
+    "serialNo": "SERIAL_INVALIDO",
+    "expectedStatus": 404,
+    "expectedCode": "03",
+    "query": {
+      "quantity": 3
+    }
+  },
+  {
+    "testName": "AllActionWhitFilters/GET quantity_zero_validation",
+    "serialNo": "NEB900007440",
+    "expectedStatus": 400,
+    "expectedCode": "38",
+    "query": {
+      "quantity": 0
+    }
+  },
+  {
+    "testName": "AllActionWhitFilters/GET invalid_action_type",
+    "serialNo": "NEB900007440",
+    "expectedStatus": 400,
+    "expectedCode": "19",
+    "query": {
+      "quantity": 10,
+      "actionType": 99
+    }
+  },
+  {
+    "testName": "AllActionWhitFilters/GET unauthorized_api_key",
+    "serialNo": "Q29600058828",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01",
+    "query": {
+      "quantity": 10
+    }
+  }
+]

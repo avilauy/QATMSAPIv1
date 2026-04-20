@@ -1,0 +1,39 @@
+[
+  {
+    "testName": "Actions/GET happy_path",
+    "serialNo": "Q29600058828",
+    "expectedStatus": 200,
+    "expectedCode": "00"
+  },
+  {
+    "testName": "Actions/GET apikey_invalida",
+    "serialNo": "Q29600051433",
+    "apiKeyOverride": "INVALID_KEY",
+    "expectedStatus": 401,
+    "expectedCode": "01"
+  },
+  {
+    "testName": "Actions/GET no_actions",
+    "serialNo": "NFBA00002095",
+    "expectedStatus": 200,
+    "expectedCode": "11"
+  },
+  {
+    "testName": "Actions/GET invalid_serial_format",
+    "serialNo": "Q2960005143frf",
+    "expectedStatus": 404,
+    "expectedCode": "03"
+  },
+  {
+    "testName": "Actions/GET serial_does_not_exist",
+    "serialNo": "SERIAL_NOExiste",
+    "expectedStatus": 404,
+    "expectedCode": "03"
+  },
+  {
+    "testName": "Actions/GET empty_serial",
+    "serialNo": "",
+    "expectedStatus": 404,
+    "expectedCode": "03"
+  }
+]
