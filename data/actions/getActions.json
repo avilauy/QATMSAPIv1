@@ -14,7 +14,7 @@
   },
   {
     "testName": "Actions/GET no_actions",
-    "serialNo": "NFBA00002095",
+    "serialNo": "NCA900127047",
     "expectedStatus": 200,
     "expectedCode": "11"
   },
